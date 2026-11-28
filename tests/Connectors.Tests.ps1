@@ -758,3 +758,35 @@ Describe 'C18 avd-lifecycle-record/v1' {
     $c.Formats | Should -Contain 'avd-lifecycle-record/v1'
   }
 }
+
+Describe 'C35 fitness-outcome contract and vault RSI memory' {
+  BeforeAll {
+    $script:c35Schema = Join-Path $script:root 'contracts/schemas/fitness-outcome.schema.json'
+    $script:c35Example = Join-Path $script:root 'contracts/examples/assess/fitness-outcome.example.json'
+  }
+
+  It 'validates the pinned C35 example against its schema' {
+    Test-Json -Path $script:c35Example -SchemaFile $script:c35Schema | Should -BeTrue
+  }
+
+  It 'ingests C35 outcomes into the vault and generalizes OutcomePatterns in Get-VaultHarvest' {
+    $v = Join-Path $TestDrive 'rsi-vault'
+    & $script:vaultScript -BrainPath $v -Init 6>$null | Out-Null
+    $inDir = Join-Path $TestDrive 'c35-in'
+    New-Item -ItemType Directory -Force $inDir | Out-Null
+    $ex = Get-Content $script:c35Example -Raw | ConvertFrom-Json
+    $ex.notes = 'Customer Contoso tenant internal note should never leak into harvest'
+    $ex | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $inDir 'ring0.json')
+    & $script:vaultScript -BrainPath $v -FitnessOutcomePath $inDir 6>$null | Out-Null
+
+    Join-Path $v 'outcomes/index.json' | Should -Exist
+    Join-Path $v 'outcomes/ring0-fslogix-20261128-01.json' | Should -Exist
+
+    $h = Get-VaultHarvest -VaultPath $v
+    $h.OutcomePatterns.Count | Should -Be 1
+    $h.OutcomePatterns[0].ChangeVariable | Should -Be 'fslogix.vhdCompactPolicy'
+    $h.OutcomePatterns[0].Improved | Should -Be 1
+    $h.OutcomePatterns[0].LatestVerdict | Should -Be 'improved'
+    ($h | ConvertTo-Json -Depth 6) | Should -Not -Match 'Contoso'
+  }
+}

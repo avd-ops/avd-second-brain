@@ -1,7 +1,7 @@
 {
-    "description": "Foundation contracts (C11, C15, C17, C19, C20 with the assess map, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31) vendored from avd-assess, their authority since decision 0021. Each must be byte-identical to the file at assessCommit; tests/Connectors.Tests.ps1 checks the hashes. To update: copy the files from avd-assess at a new commit, then update assessCommit and the hashes in the same PR. The other files in contracts/ are this repo's own.",
+    "description": "Foundation contracts (C11, C15, C17, C19, C20 with the assess map, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C35) vendored from avd-assess, their authority since decision 0021. Each must be byte-identical to the file at assessCommit; tests/Connectors.Tests.ps1 checks the hashes. To update: copy the files from avd-assess at a new commit, then update assessCommit and the hashes in the same PR. The other files in contracts/ are this repo's own.",
     "source": "https://github.com/avd-ops/avd-assess",
-    "assessCommit": "bb35da95f283b26a4c47677a51cc3c0253414524",
+    "assessCommit": "7ee6451c114089c4d3e49c663bf939a543b22905",
     "files": {
         "cloud-environments.json": "77d45fced5dcb1f7b80b4ad1014849f1068c7e01214f3b6b83dfe5433641b1aa",
         "examples/assess/assessment.example.json": "5b1e51c559ca4634154e0eb22314d2f8151a1e2d3fa4eae13e7a640ec47cd8b4",
@@ -42,7 +42,9 @@
         "examples/assess/wave-plan.example.json": "3721c4b7e38a65336f8fadf786d35cb1bdbffd91076a84b46efa82992bfb70e5",
         "examples/assess/verify-report.example.json": "d7d2b5dd2a2768a669fe95a5fdac89f5885c3101bd5ae4b98ed50abcfb64fa1f",
         "schemas/networking-outputs.schema.json": "97b70763d7a1f218578454a446099da729d82f69b488669c45ff63c0a68e7c94",
-        "examples/assess/networking-outputs.example.json": "28e357e43d27f6294847917bb191fca5c87e40562453e35a9fd5025293842088"
+        "examples/assess/networking-outputs.example.json": "28e357e43d27f6294847917bb191fca5c87e40562453e35a9fd5025293842088",
+        "schemas/fitness-outcome.schema.json": "6055f3db3aa916e93a865009c36f061d4ca9fb91f1b5f81324124bd035423514",
+        "examples/assess/fitness-outcome.example.json": "34ba3ce7a5ef19f2cd5e194c2b4b57d2c8424d8fac32c4260aadf54b2893e5bd"
     },
     "commit": "c67f11775005287faf93dcb1f867c815fb4553a3"
 }
