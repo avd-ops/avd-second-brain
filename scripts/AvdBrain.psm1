@@ -1,4 +1,4 @@
-# The organizational second brain (docs/knowledge-spec.md): checks on the knowledge in knowledge/,
+﻿# The organizational second brain (docs/knowledge-spec.md): checks on the knowledge in knowledge/,
 # app resolution, sizing calibration and search. Every check takes data already read from disk
 # and returns findings, so it is tested offline. PowerShell 7 (Test-Json), no modules.
 # Personal project, not for production use. Provided as is, without warranty of any kind (MIT License, see LICENSE). Not affiliated with the author's employer, with Liquidware or with Microsoft.
@@ -617,6 +617,47 @@ function Get-VaultHarvest {
     }
   }
 
+  $outcomeMap = @{}
+  $outcomeFiles = @(Get-ChildItem -LiteralPath (Join-Path $vault 'outcomes') -Filter '*.json' -File -ErrorAction SilentlyContinue | Where-Object Name -ne 'index.json')
+  foreach ($of in $outcomeFiles) {
+    $odoc = Get-Content -LiteralPath $of.FullName -Raw | ConvertFrom-Json
+    if ($odoc.schema -ne 'avd-fitness-outcome/v1' -or -not $odoc.changeVariable) { continue }
+    $cv = "$($odoc.changeVariable)"
+    if (-not $outcomeMap[$cv]) {
+      $outcomeMap[$cv] = [pscustomobject]@{
+        ChangeVariable = $cv
+        Runs           = 0
+        Improved       = 0
+        Neutral        = 0
+        Regressed      = 0
+        Rollbacks      = 0
+        LatestVerdict  = "$($odoc.verdict)"
+        LatestUtc      = "$($odoc.generatedUtc)"
+      }
+    }
+    $entry = $outcomeMap[$cv]
+    $entry.Runs++
+    if ($odoc.verdict -eq 'improved') { $entry.Improved++ }
+    elseif ($odoc.verdict -eq 'neutral') { $entry.Neutral++ }
+    elseif ($odoc.verdict -eq 'regressed') { $entry.Regressed++ }
+    if ($odoc.rollbackTriggered) { $entry.Rollbacks++ }
+    if ("$($odoc.generatedUtc)" -ge $entry.LatestUtc) {
+      $entry.LatestUtc = "$($odoc.generatedUtc)"
+      $entry.LatestVerdict = "$($odoc.verdict)"
+    }
+  }
+  $outcomePatterns = @($outcomeMap.Values | Sort-Object @{ Expression = 'Runs'; Descending = $true }, ChangeVariable | ForEach-Object {
+    [pscustomobject]@{
+      ChangeVariable = $_.ChangeVariable
+      Runs           = $_.Runs
+      Improved       = $_.Improved
+      Neutral        = $_.Neutral
+      Regressed      = $_.Regressed
+      Rollbacks      = $_.Rollbacks
+      LatestVerdict  = $_.LatestVerdict
+    }
+  })
+
   [pscustomobject]@{
     Environments       = $envDirs.Count
     Estate             = [pscustomobject]@{
@@ -633,6 +674,7 @@ function Get-VaultHarvest {
       BlindSpotEnvironments    = $blindSpotEnvs
       RecurringSymptoms        = @($recurringSymptoms)
     }
+    OutcomePatterns    = @($outcomePatterns)
     Candidates         = @($candidates)
   }
 }

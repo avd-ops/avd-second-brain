@@ -13,6 +13,7 @@ The collector answers "what is here today?" and the validator answers "is it hea
 | `-BrainPath` | string | yes |  | Folder of the vault. Usually the root of a private Git repository. |
 | `-Init` | switch | no |  | Scaffolds the vault from the template. Existing files are never overwritten, so it is safe to run against a vault that already exists to pick up new template files. |
 | `-PackagePath` | string[] | no | `@()` | One or more evidence packages to ingest: package folders, their ZIP archives, or a parent folder containing several. Collector and validator packages are told apart by their manifest. Packages are ingested oldest first whatever the order given. |
+| `-FitnessOutcomePath` | string[] | no | `@()` |  |
 | `-Force` | switch | no |  | Re-ingest packages that were ingested before. |
 | `-TemplatePath` | string | no | `(Join-Path $PSScriptRoot 'template')` | Vault template. Defaults to template/ next to this script. |
 | `-KnowledgePath` | string | no | `(Join-Path (Split-Path -Parent $PSScriptRoot) 'knowledge')` | The knowledge base whose shared runbooks -Init copies into the vault (never over an existing file). Defaults to knowledge/ in this repository. |

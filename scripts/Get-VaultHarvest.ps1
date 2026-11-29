@@ -54,6 +54,13 @@ if ($h.UserFeedback -and $h.UserFeedback.EnvironmentsWithFeedback -gt 0) {
   }
   Write-Host ''
 }
+if ($h.OutcomePatterns -and $h.OutcomePatterns.Count -gt 0) {
+  Write-Host 'RSI outcome patterns (C35, generalized):'
+  foreach ($op in $h.OutcomePatterns) {
+    Write-Host ("  {0,-32} runs={1} improved={2} neutral={3} regressed={4} rollbacks={5} latest={6}" -f $op.ChangeVariable, $op.Runs, $op.Improved, $op.Neutral, $op.Regressed, $op.Rollbacks, $op.LatestVerdict)
+  }
+  Write-Host ''
+}
 Write-Host 'Runbooks (verified) and lessons to consider sharing:'
 if (-not $h.Candidates.Count) { Write-Host '  none' }
 foreach ($c in $h.Candidates) {

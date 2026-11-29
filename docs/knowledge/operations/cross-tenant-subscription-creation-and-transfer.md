@@ -1,3 +1,11 @@
+---
+title: "Cross-tenant Azure subscription creation and directory transfer (MCA)"
+summary: "Configure MCA billing and Entra tenant subscription policy exemptions to create and transfer subscriptions across tenants"
+topic: operations
+status: verified
+last_reviewed: 2026-11-28
+---
+
 # Cross-tenant Azure subscription creation and directory transfer (MCA)
 
 When provisioning an Azure subscription under a Microsoft Customer Agreement (MCA) billing account into a **different** Microsoft Entra tenant (for example, a lab or tenant-to-tenant migration target), Azure enforces tenant-level subscription policies on both directories and a billing-account subscription count cap.

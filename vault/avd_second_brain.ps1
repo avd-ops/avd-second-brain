@@ -75,6 +75,7 @@ param(
     [Parameter(Mandatory = $true)][string]$BrainPath,
     [switch]$Init,
     [string[]]$PackagePath = @(),
+    [string[]]$FitnessOutcomePath = @(),
     [switch]$Force,
     [string]$TemplatePath = (Join-Path $PSScriptRoot 'template'),
     [string]$KnowledgePath = (Join-Path (Split-Path -Parent $PSScriptRoot) 'knowledge')
@@ -1205,6 +1206,65 @@ function Write-HomePage {
 # region Main
 # ---------------------------------------------
 
+function Import-FitnessOutcomes {
+    param([string[]]$Paths)
+    $outDir = Join-Path $BrainPath 'outcomes'
+    if (-not (Test-Path -LiteralPath $outDir)) { New-Item -ItemType Directory -Path $outDir -Force | Out-Null }
+    $indexPath = Join-Path $outDir 'index.json'
+    $indexMap = @{}
+    if (Test-Path -LiteralPath $indexPath) {
+        $existing = Get-Content -LiteralPath $indexPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($entry in @($existing)) {
+            $pid = Get-Prop $entry 'planId'
+            if ($pid) { $indexMap[$pid] = $entry }
+        }
+    }
+    $files = New-Object System.Collections.Generic.List[string]
+    foreach ($p in $Paths) {
+        if (-not $p -or -not (Test-Path -LiteralPath $p)) { throw "FitnessOutcomePath not found: $p" }
+        $item = Get-Item -LiteralPath $p
+        if ($item.PSIsContainer) {
+            foreach ($f in (Get-ChildItem -LiteralPath $item.FullName -Filter '*.json' -File)) {
+                if ($f.Name -ne 'index.json') { $files.Add($f.FullName) }
+            }
+        } else {
+            $files.Add($item.FullName)
+        }
+    }
+    $count = 0
+    foreach ($file in $files) {
+        $raw = Get-Content -LiteralPath $file -Raw -Encoding UTF8
+        $doc = $raw | ConvertFrom-Json
+        if ((Get-Prop $doc 'schema') -ne 'avd-fitness-outcome/v1') { continue }
+        $planId = Get-Prop $doc 'planId'
+        $changeVar = Get-Prop $doc 'changeVariable'
+        $verdict = Get-Prop $doc 'verdict'
+        if (-not $planId -or -not $changeVar -or -not $verdict) {
+            throw "Invalid C35 fitness outcome in '$file': planId, changeVariable, and verdict are required."
+        }
+        $dest = Join-Path $outDir "$planId.json"
+        if ((Test-Path -LiteralPath $dest) -and -not $Force) {
+            Write-VaultLog "Skipping C35 outcome $planId -- already stored (use -Force to overwrite)."
+            continue
+        }
+        [System.IO.File]::WriteAllText($dest, $raw, $script:Utf8NoBom)
+        $indexMap[$planId] = [ordered]@{
+            planId            = $planId
+            changeVariable    = $changeVar
+            ring              = Get-Prop $doc 'ring' ''
+            soakStage         = Get-Prop $doc 'soakStage' ''
+            verdict           = $verdict
+            rollbackTriggered = [bool](Get-Prop $doc 'rollbackTriggered' $false)
+            generatedUtc      = Get-Prop $doc 'generatedUtc' ''
+        }
+        $count++
+    }
+    $sorted = @($indexMap.Values | Sort-Object { Get-Prop $_ 'generatedUtc' '' }, { Get-Prop $_ 'planId' '' })
+    $jsonOut = ConvertTo-Json -InputObject $sorted -Depth 6
+    [System.IO.File]::WriteAllText($indexPath, $jsonOut, $script:Utf8NoBom)
+    return $count
+}
+
 try {
     if ($Init) { Initialize-Vault -TemplatePath $TemplatePath -KnowledgePath $KnowledgePath }
 
@@ -1213,8 +1273,13 @@ try {
     }
     $BrainPath = (Resolve-Path -LiteralPath $BrainPath).Path
 
+    if ($FitnessOutcomePath.Count -gt 0) {
+        $importedOutcomes = Import-FitnessOutcomes -Paths $FitnessOutcomePath
+        Write-VaultLog "Done. $importedOutcomes C35 outcome(s) stored in '$BrainPath/outcomes'."
+    }
+
     if ($PackagePath.Count -eq 0) {
-        if (-not $Init) { Write-VaultLog 'Nothing to do: pass -PackagePath to ingest evidence, or -Init to scaffold the vault.' -Level WARN }
+        if (-not $Init -and $FitnessOutcomePath.Count -eq 0) { Write-VaultLog 'Nothing to do: pass -PackagePath or -FitnessOutcomePath to ingest evidence, or -Init to scaffold the vault.' -Level WARN }
         return
     }
 
