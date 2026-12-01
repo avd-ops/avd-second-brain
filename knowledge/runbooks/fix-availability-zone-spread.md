@@ -2,7 +2,7 @@
 type: runbook
 status: draft
 owner: avd-ops
-last-verified: 2026-11-24
+last-verified: 2026-12-01
 resolves-checks: ["Availability zone spread"]
 tags: [avd, draft]
 ---
@@ -37,5 +37,5 @@ Revert the resource or policy change made in Steps.
 
 | Date | Who | Note |
 |---|---|---|
-| 2026-11-24 | runbook-coverage | Auto-drafted stub for uncovered validator check |
+| 2026-12-01 | runbook-coverage | Auto-drafted stub for uncovered validator check |
 
