@@ -5,7 +5,7 @@
   "name": "avd-ops/avd-second-brain",
   "documentNamespace": "https://github.com/avd-ops/avd-second-brain/sbom/spdx-2.3",
   "creationInfo": {
-    "created": "2026-12-17T18:16:52Z",
+    "created": "2026-12-17T18:31:40Z",
     "creators": [
       "Organization: avd-ops",
       "Tool: avd-ops-sbom-generator-1.1.0"
@@ -116,9 +116,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-Package-pypi-PyYAML-6.0.3",
+      "SPDXID": "SPDXRef-Package-pypi-PyYAML-6.0.4",
       "name": "PyYAML",
-      "versionInfo": "6.0.3",
+      "versionInfo": "6.0.4",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -128,7 +128,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/pyyaml@6.0.3"
+          "referenceLocator": "pkg:pypi/pyyaml@6.0.4"
         }
       ]
     }
@@ -165,7 +165,7 @@
       "relatedSpdxElement": "SPDXRef-Package-avd-second-brain"
     },
     {
-      "spdxElementId": "SPDXRef-Package-pypi-PyYAML-6.0.3",
+      "spdxElementId": "SPDXRef-Package-pypi-PyYAML-6.0.4",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-avd-second-brain"
     }
