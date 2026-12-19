@@ -189,6 +189,15 @@ keywords = ["AVD", "Azure Virtual Desktop", "Virtual Desktop", "app attach", "MS
 expert = "ryan-mangan"
 kb_page = "images/README.md"
 
+# GPL-2.0 / reference-only scripts: track for hybrid AD/DNS/GPO and Citrix/Parallels migration parity; never copy code into MIT repos.
+[[source]]
+name = "Carl Webster: GitHub repos"
+kind = "github_user_repos"
+user = "CarlWebster"
+keywords = ["Active Directory", "DNS", "DHCP", "Group Policy", "Citrix", "Parallels", "AVD", "Virtual Desktop"]
+expert = "carl-webster"
+kb_page = "assessment/README.md"
+
 # Duplicates of existing sources.toml entries: merge by adding the expert line there instead.
 
 # --- Prior art ----------------------------------------------------------------
