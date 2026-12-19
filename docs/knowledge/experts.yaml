@@ -458,6 +458,41 @@ experts:
   notes: >-
     Microsoft MVP and author of Mastering Azure Virtual Desktop. Writes on app attach, MSIX and AVD
     versus Windows 365; quiet since June, so re-check recency at the next review.
+- id: carl-webster
+  name: Carl Webster
+  affiliation: independent
+  status: tracked
+  found_via:
+  - owner nomination
+  - GitHub
+  links:
+    github: CarlWebster
+  latest:
+    date: '2026-10-08'
+    url: https://github.com/CarlWebster/Citrix-Virtual-Apps-and-Desktops-V4
+  evidence:
+  - https://github.com/CarlWebster/Active-Directory-V3
+  - https://github.com/CarlWebster/Active-Directory-Health-Check
+  - https://github.com/CarlWebster/Microsoft-DNS
+  - https://github.com/CarlWebster/Citrix-Virtual-Apps-and-Desktops-V4
+  - https://github.com/CarlWebster/Citrix-Cloud-Daas-
+  gates:
+    original: true
+    recent: true
+    feed: true
+    identity: true
+  scores:
+    relevance: 2
+    depth: 3
+    recency: 3
+    track_record: 3
+    feedability: 2
+  reviewed: '2026-12-19'
+  notes: >-
+    Go-to VDI and EUC documentation script maintainer for 15+ years (Active Directory, Microsoft
+    DNS/DHCP, Group Policy, Citrix CVAD/DaaS, and Parallels RAS). Repos are GPL-2.0 (or unlicensed
+    for a few older scripts), so track for hybrid AD and VDI-to-AVD migration parity and
+    operator-run companion workflows without copying code into MIT repos.
 # --- Watch ---------------------------------------------------------------------------------
 - id: johan-vanneuville
   name: Johan Vanneuville
