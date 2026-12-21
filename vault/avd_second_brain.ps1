@@ -907,9 +907,10 @@ function Update-Drift {
     $envDir = Get-EnvironmentDir $Environment
     $notes = @{}
     $driftDir = Join-Path $envDir 'drift'
-    if (Test-Path -LiteralPath $driftDir) {
-        Get-ChildItem -LiteralPath $driftDir -Filter '*.md' -File | Remove-Item -Force
+    if (-not (Test-Path -LiteralPath $driftDir)) {
+        New-Item -ItemType Directory -Path $driftDir -Force | Out-Null
     }
+    Get-ChildItem -LiteralPath $driftDir -Filter '*.md' -File | Remove-Item -Force
     $snapDir = Join-Path $envDir 'snapshots'
     if (-not (Test-Path -LiteralPath $snapDir)) { return $notes }
     $snapshots = @(Get-ChildItem -LiteralPath $snapDir -Filter '*-inventory.json' -File | Sort-Object Name)
@@ -1066,6 +1067,10 @@ function Get-Age {
 function Write-EnvironmentPage {
     param($Environment, $RunbookIndex)
     $envDir = Get-EnvironmentDir $Environment
+    $healthHistoryDir = Join-Path $envDir 'health-history'
+    if (-not (Test-Path -LiteralPath $healthHistoryDir)) {
+        New-Item -ItemType Directory -Path $healthHistoryDir -Force | Out-Null
+    }
     $name = $Environment['SubscriptionName']
     $findings = @($Environment['Findings'].Values)
     $open = @($findings | Where-Object { $_['State'] -eq 'Open' } |

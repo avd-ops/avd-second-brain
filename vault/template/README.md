@@ -10,22 +10,26 @@ is broken, what we decided, and how we fix things. Start here.
 _No evidence ingested yet. Run `avd_second_brain.ps1 -BrainPath <this folder> -PackagePath <package>`._
 <!-- brain:generated:end -->
 
-## How this vault is organised
+## How this vault is organized
 
-| Folder | Holds | Written by |
+| Folder or file | Holds | Written by |
 |---|---|---|
-| `environments/` | One folder per subscription: overview, timeline, open findings, drift, snapshots | The ingest script (plus your notes in the overview) |
+| `environments/` | One folder per subscription: overview, timeline, open findings, `drift/`, `snapshots/`, and automated `health-history/` | The ingest script (plus your notes in the overview) |
 | `decisions/` | Architecture and operational decisions, one per file, never edited after acceptance (supersede instead) | People |
 | `runbooks/` | Repeatable procedures: how to fix a finding, how to scale out, how to rotate a token | People |
 | `lessons/` | Incident write-ups and "we learned this the hard way" notes | People |
-| `inbox/` | Raw notes, meeting jots, half-formed ideas waiting to be filed | Anyone |
+| `recipes/` | Composable, human-auditable reasoning recipes paired with `routing.yaml` (see [recipes/README.md](recipes/README.md)) | People / template |
+| `routing.yaml` | Deterministic intent-to-knowledge routing index for triage, diagnosis, blast radius, and lesson promotion | People / template |
+| `scripts/check_vault_health.py` | Stdlib-only health check for links, environment directories, `routing.yaml`, and human-only `inbox/` hygiene | Template |
+| `inbox/` | Human-only raw notes, meeting jots, and quick captures waiting to be filed (never automated `health-*.md` archives) | People |
 | `glossary.md` | Names, acronyms and codenames used across the estate | People |
 | `_templates/` | Starting points for each note type | — |
 
 ## Ways of working
 
-1. **Capture first, file later.** Drop raw notes in `inbox/`. Filing them is a weekly chore, not a blocker.
+1. **Capture first, file later.** Drop human quick-capture notes in `inbox/`. Automated daily health archives belong in `environments/<env>/health-history/`, never `inbox/`.
 2. **Evidence, not memory.** After every collector or validator run, ingest the package. The timeline and drift notes are only as good as the cadence.
 3. **Link everything.** A decision links to the environment it affects; a runbook links to the finding it resolves; a lesson links to the decision it changed. Use `[[wiki-links]]` or relative Markdown links.
 4. **One fact, one place.** If you are copying a paragraph, link to it instead.
 5. **Supersede, don't rewrite.** Decisions keep their history: mark the old one `superseded-by` and write a new one.
+6. **Verify vault hygiene.** Run `python3 scripts/check_vault_health.py` after edits to confirm all links, `routing.yaml` paths, and `environments/<env>/` directories are intact.

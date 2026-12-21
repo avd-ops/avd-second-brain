@@ -1,0 +1,44 @@
+schema: avd-brain-routing/v1
+scope: adopter-estate-vault
+description: Deterministic intent-to-knowledge routing index for an adopter private estate vault (avd-ops Decision 0049).
+
+routes:
+  - id: daily-triage
+    intent: Review daily health, open findings, snapshot age, and drift across environments
+    keywords: [daily, health, triage, findings, drift, snapshot]
+    position_files:
+      - README.md
+    recipes:
+      - recipes/daily-triage.md
+    gateway_checks:
+      - scripts/check_vault_health.py
+
+  - id: diagnose-incident
+    intent: Investigate a broken session host, FSLogix issue, or validation failure using vault history
+    keywords: [incident, broken, error, fail, fslogix, diagnose, troubleshoot]
+    position_files:
+      - README.md
+    recipes:
+      - recipes/diagnose-incident.md
+    gateway_checks:
+      - scripts/check_vault_health.py
+
+  - id: pre-change-blast-radius
+    intent: Check blast radius and affected resources before approving or running a change
+    keywords: [change, blast radius, impact, dependency, plan, approve]
+    position_files:
+      - README.md
+    recipes:
+      - recipes/pre-change-blast-radius.md
+    gateway_checks:
+      - scripts/check_vault_health.py
+
+  - id: promote-lesson
+    intent: Generalize a redacted real-run lesson for upstream review in public avd-ops repos
+    keywords: [promote, lesson, harvest, redact, upstream, observation]
+    position_files:
+      - README.md
+    recipes:
+      - recipes/promote-lesson.md
+    gateway_checks:
+      - scripts/check_vault_health.py
