@@ -1,12 +1,12 @@
 {
     "description": "Foundation contracts (C11, C15, C17, C19, C20 with the assess map, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C35) vendored from avd-assess, their authority since decision 0021. Each must be byte-identical to the file at assessCommit; tests/Connectors.Tests.ps1 checks the hashes. To update: copy the files from avd-assess at a new commit, then update assessCommit and the hashes in the same PR. The other files in contracts/ are this repo's own.",
     "source": "https://github.com/avd-ops/avd-assess",
-    "assessCommit": "7ee6451c114089c4d3e49c663bf939a543b22905",
+    "assessCommit": "c041ed8ff79412add3193fe94e7d4921878f146b",
     "files": {
-        "cloud-environments.json": "77d45fced5dcb1f7b80b4ad1014849f1068c7e01214f3b6b83dfe5433641b1aa",
+        "cloud-environments.json": "7f7976e5a07fc652ff0ea61f4aad3dec2afea077bde5d635bd1708748606483d",
         "examples/assess/assessment.example.json": "5b1e51c559ca4634154e0eb22314d2f8151a1e2d3fa4eae13e7a640ec47cd8b4",
-        "examples/assess/benchmark-result.example.json": "13973a544570f74669d9eb69e168dc826faf790c2998db8bc8a1cbc95470be20",
-        "examples/assess/index.example.json": "2aaa2c023f82b64f90f5161a40e09e220012a041f5f4daa82eaa347a285f59f5",
+        "examples/assess/benchmark-result.example.json": "af422a6fcf99a2094814526df0299f4ddf856f056b02fbff32742676d8ce2441",
+        "examples/assess/index.example.json": "5db52e747ecad122fa24628e715d09413e7a6522754caaa727be89b1780dfb17",
         "examples/assess/intake.example.json": "a10b22a3b7e5b088e3ca405254a9eaa36bd750861a2d737c460da2e3edda1300",
         "examples/assess/map.example.json": "69c9200cbfd2119342961d312de92eb63c2860c070e783aa5137ff903bac6dd6",
         "examples/assess/method.example.json": "e3b13b292cc52805987f20dcd71d936c2a9212ef8949bfbbd7e2ed245f9d6429",
@@ -16,17 +16,17 @@
         "examples/run-record/cost.example.json": "a459dcea4ac71e982208e08c55a8bcd8331d5d1908fbf151d0ef24fec803c691",
         "examples/run-record/journal.example.jsonl": "426c82a90e99d43235dd1c42bb14e9643d1772c0459b9388f0860fe050435902",
         "examples/run-record/run.example.json": "8cf91d7332883a6733bcedcbab72b347e51bd0917402f86fe68bc7244244bebe",
-        "fact-register.json": "19bb33fa2b1288971b8b38166bd0a9adf3f7c826cb1cc2ac783d2e4da63af65c",
+        "fact-register.json": "67b2c37310b68799cafbc308ee3c52891577cf6fb6a2ea9b26d59467dc75cceb",
         "run-use-cases.json": "e9d981d5584df77d3d806dcb248b0a1159c250af8a349a081288ad0e29ac6714",
-        "schemas/assess-index.schema.json": "4e5243ba2c9ae4751485fbcb99b64781d7284c08b1f280f47b3b70603da17912",
+        "schemas/assess-index.schema.json": "87e2a3878f6e762d0752dbd37add89627c7bef170d6883ea19c4e71a59e7e879",
         "schemas/assess-map.schema.json": "013ae66e3eb255cf33f08df4b7ea86d8a80debd2930ef3eb6d96ef3f2451ce72",
         "schemas/assess-method.schema.json": "24632b2cab478a2c686392e2310c027bb13d3375a6cb5edad1caaa47cc3e7b53",
         "schemas/assessment-review.schema.json": "9a73626621afecff3fe95ac9f84158c4d912cbf744ea51e181e04c5cfac949de",
         "schemas/assessment.schema.json": "c4ebca42b1eddb442cf54e774009d8ad9a0192ad5051b2f75c3a1a44b51058bb",
-        "schemas/benchmark-result.schema.json": "3a5b48ea94982caa31f6de1b6fbe3ddf55fdadd3790bf29f6a702ddc431925e2",
+        "schemas/benchmark-result.schema.json": "23884a49439ae932f98bcc839e469af5e4b9318bff9e7bc2d777421cac3de148",
         "schemas/check-catalog.schema.json": "7d04ba2eeb4333104ca3ba45f5a8548407c3ca5fa7af47ae73a3dda411c0ccb4",
-        "schemas/cloud-environments.schema.json": "2df4c6fa6552f8d28bd8a6f49bcf64ea1ce2880c62e1879f70ac4b799d3e3d51",
-        "schemas/current-state-facts.schema.json": "dbc15c3c3a78970e52cc08744a1c3bd68dee21d117815a98aa2c32c3558dd4c9",
+        "schemas/cloud-environments.schema.json": "75a6fd3782b2df423488eb88cd6a11d21e979d08af6a95a5e44a00075778ad52",
+        "schemas/current-state-facts.schema.json": "aeb17764ff14b88371e0edd5d39d4cd9685657a152220b97850e4d45204ba8f5",
         "schemas/fact-register.schema.json": "9d1174812123da87439595bb5f3727758655a89d1cf2ad4d9553861c4b328eb5",
         "schemas/intake.schema.json": "0b3adb6a7db0c014295d3412d119efc1aa5c8819d2605adc37c1aa9c943126aa",
         "schemas/remediation-plan.schema.json": "e6eac145014877abffe652d9373972427d64d24f346b27dd37a711e98fba6ed7",
@@ -46,5 +46,5 @@
         "schemas/fitness-outcome.schema.json": "6055f3db3aa916e93a865009c36f061d4ca9fb91f1b5f81324124bd035423514",
         "examples/assess/fitness-outcome.example.json": "34ba3ce7a5ef19f2cd5e194c2b4b57d2c8424d8fac32c4260aadf54b2893e5bd"
     },
-    "commit": "c67f11775005287faf93dcb1f867c815fb4553a3"
+    "commit": "c041ed8ff79412add3193fe94e7d4921878f146b"
 }
