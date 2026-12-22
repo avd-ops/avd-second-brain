@@ -49,7 +49,7 @@ These hold in every AVD repo. The repo's own rules below and in CLAUDE.md add to
 - **Real runs are the source of truth.** When a run shows something the tests missed, fix it, add
   a guard (a test or a check), and record the lesson.
 - **Write down what you learn** in the knowledge base this repo uses, in the same PR, or say why
-  not (`no-kb` label and a `No KB entry: <reason>` line where the repo asks for it).
+  not (`No KB entry: <reason>` line in the PR body, `no-kb` label optional, where the repo asks for it).
 - **Keep runbooks and walkthroughs in step.** Any PR adding a new validator check (`avd-current-state`)
   or CLI/portal entry point should update or draft its remediation runbook (`knowledge/runbooks/`) or
   getting-started walkthrough (`avd-ops/docs/knowledge/getting-started/`), or queue an issue for it.
@@ -94,8 +94,8 @@ These are not optional:
 - When something new is learned, add it to the topic page it belongs to instead of starting a new
   file. When a fact belongs to a sibling KB's topic ([family.yaml](docs/knowledge/family.yaml)),
   link to their page instead of copying it.
-- When code changes, record what was learned in `docs/knowledge/` in the same PR, or label it
-  `no-kb` with a `No KB entry: <reason>` line ([decision 0013](docs/knowledge/decisions/0013-family-format-enforced-kb-capture.md)).
+- When code changes, record what was learned in `docs/knowledge/` in the same PR, or add a
+  `No KB entry: <reason>` line (`no-kb` label optional; [decision 0013](docs/knowledge/decisions/0013-family-format-enforced-kb-capture.md)).
   The Stop hook and the `kb-capture` check ask for it.
 - Before starting work, check this repo's open `handoff` issues ([decision 0014](docs/knowledge/decisions/0014-family-format-handoff-issues.md)).
   The SessionStart hook lists them (`python3 scripts/kb/handoffs.py session-start`). Only ones
