@@ -51,7 +51,7 @@ The engine's data (app catalog, rules, sizing calibration) is a separate layer i
 <!-- BEGIN GENERATED: family (from family.yaml; run scripts/kb/build.py) -->
 | Knowledge base | Role | Focus | Source of truth for |
 |---|---|---|---|
-| [avd-ops](https://github.com/avd-ops/avd-ops/tree/main/docs/knowledge) | member | The front door for the AVD repos: avd-ops.dev, onboarding and user docs | onboarding and user-facing docs for the AVD repos; the avd-ops.dev site and design system; the list of family repos (repos.json) |
+| [avd-ops](https://github.com/avd-ops/avd-ops/tree/main/docs/knowledge) | reference | The front door for the AVD repos: avd-ops.dev, onboarding and user docs | onboarding and user-facing docs for the AVD repos; the avd-ops.dev site and design system; the list of family repos (repos.json) |
 <!-- END GENERATED: family -->
 
 When a fact belongs to a sibling's topic, link to their page instead of copying it. When we learn

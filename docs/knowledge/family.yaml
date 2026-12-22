@@ -26,7 +26,7 @@ projects:
   name: avd-ops
   repo: avd-ops/avd-ops
   kb_path: docs/knowledge
-  role: member
+  role: reference
   focus: 'The front door for the AVD repos: avd-ops.dev, onboarding and user docs'
   owns: [onboarding and user-facing docs for the AVD repos, the avd-ops.dev site and design system,
     the list of family repos (repos.json)]
