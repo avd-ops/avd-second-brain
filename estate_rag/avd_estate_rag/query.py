@@ -297,6 +297,11 @@ def search_knowledge(
     force_fts5_unavailable: bool = False,
     deadline_ms: int = DEFAULT_DEADLINE_MS,
     mac_key: bytes | None = None,
+    tier1_mode: str | None = None,
+    tier1_config: dict[str, Any] | None = None,
+    embedder: Any | None = None,
+    qmd_bridge: Any | None = None,
+    assess_bundle_dir: Path | None = None,
 ) -> dict[str, Any]:
     req = {"query": query, "scopes": scopes or ["assess", "vault", "cards"], "limit": limit}
     try:
@@ -381,11 +386,51 @@ def search_knowledge(
                         })
                     hits.sort(key=lambda h: (-h["score"], h["scope"], h["id"]))
                     hits = hits[:limit]
+                    effective_tier = "tier-0-fts5"
+                    if tier1_mode in ("tier-1-onnx-vec", "tier-1-qmd"):
+                        from .tier1_hybrid import rrf_fuse
+
+                        semantic_hits: list[dict[str, Any]] = []
+                        remaining_ms = max(50, int((deadline - time.monotonic()) * 1000))
+                        if tier1_mode == "tier-1-onnx-vec":
+                            from .tier1_vec import search_vec_sidecar
+
+                            if not tier1_config or "embeddingConfigSha256" not in tier1_config:
+                                raise C36Error("INCOMPATIBLE_SCHEMA_VERSION", "tier1_config required for tier-1-onnx-vec")
+                            semantic_hits = search_vec_sidecar(
+                                mode_root,
+                                query,
+                                req_scopes,
+                                snapshot_id=manifest["snapshotId"],
+                                privacy_mode=privacy_mode,
+                                provenance_tiers=tuple(tiers),
+                                embedding_config_sha256=str(tier1_config["embeddingConfigSha256"]),
+                                limit=limit,
+                                deadline_ms=remaining_ms,
+                                embedder=embedder,
+                            )
+                        else:
+                            from .tier1_qmd import QmdBridge
+
+                            bridge = qmd_bridge if qmd_bridge is not None else QmdBridge()
+                            semantic_hits = bridge.search(
+                                mode_root,
+                                manifest["snapshotId"],
+                                query,
+                                req_scopes,
+                                assess_bundle_dir=assess_bundle_dir,
+                                privacy_mode=privacy_mode,
+                                provenance_tiers=tuple(tiers),
+                                limit=limit,
+                                deadline_ms=remaining_ms,
+                            )
+                        hits = rrf_fuse(hits, semantic_hits, limit=limit)
+                        effective_tier = tier1_mode
                     abstention = len(hits) == 0
                     data = {"hits": hits, "totalReturned": len(hits), "abstentionApplied": abstention}
                     env = _make_ok_envelope(
                         "search_knowledge", manifest, data,
-                        engine_tier="tier-0-fts5", privacy_mode=privacy_mode,
+                        engine_tier=effective_tier, privacy_mode=privacy_mode,
                         provenance_tiers=tiers, warnings=warnings,
                     )
                     return env
@@ -915,7 +960,7 @@ def check_index(
             "retainedLineage": lineage,
             "fts5Available": preflight["fts5Available"],
             "persistenceMode": preflight["persistenceMode"],
-            "tier1Available": False,
+            "tier1Available": bool(vec_path.is_file() and shared_vec_bytes > 0),
             "warnings": warnings,
         }
         env = _make_ok_envelope(
