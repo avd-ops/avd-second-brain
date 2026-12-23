@@ -417,6 +417,11 @@ Describe 'C8 avd-swarm-insights/v1 (specified)' {
     $script:c8 | Should -Match '"checks"'
     foreach ($word in 'clear', 'finding', 'could-not-run') { $script:c8 | Should -Match ([regex]::Escape("``$word``")) }
   }
+  It 'defines the closed public export contract for SOT drift/gap signals' {
+    $script:c8 | Should -Match 'Closed public export contract'
+    $script:c8 | Should -Match 'public `avd-assess` corpus'
+    $script:c8 | Should -Match 'zero autonomous cross-repo PRs'
+  }
 }
 
 Describe 'C13 avd-doc-findings/v1' {
@@ -604,6 +609,13 @@ Describe 'C19 to C21: intake, the assessment method and its report' {
     Test-Json -Path (Join-Path $script:ex 'plan.example.json') -SchemaFile (Join-Path $script:schemas 'remediation-plan.schema.json') | Should -BeTrue
     Test-Json -Path (Join-Path $script:ex 'benchmark-result.example.json') -SchemaFile (Join-Path $script:schemas 'benchmark-result.schema.json') | Should -BeTrue
     Test-Json -Path (Join-Path $script:root 'contracts/cloud-environments.json') -SchemaFile (Join-Path $script:schemas 'cloud-environments.schema.json') | Should -BeTrue
+    Test-Json -Path (Join-Path $script:root 'contracts/c26-bindings.json') -SchemaFile (Join-Path $script:schemas 'c26-bindings.schema.json') | Should -BeTrue
+    Test-Json -Path (Join-Path $script:ex 'pin-status.example.json') -SchemaFile (Join-Path $script:schemas 'pin-status.schema.json') | Should -BeTrue
+    $ce = Get-Content (Join-Path $script:root 'contracts/cloud-environments.json') -Raw | ConvertFrom-Json
+    foreach ($envItem in $ce.environments) {
+      $envItem.capabilities.PSObject.Properties.Name | Should -Contain 'win365Supported'
+      $envItem.capabilities.PSObject.Properties.Name | Should -Contain 'win365RequiresAnc'
+    }
     Test-Json -Path (Join-Path $script:ex 'measured-usage.example.json') -SchemaFile (Join-Path $script:schemas 'measured-usage.schema.json') | Should -BeTrue
     Test-Json -Path (Join-Path $script:ex 'source-inventory.example.json') -SchemaFile (Join-Path $script:schemas 'source-inventory.schema.json') | Should -BeTrue
     Test-Json -Path (Join-Path $script:ex 'wave-plan.example.json') -SchemaFile (Join-Path $script:schemas 'wave-plan.schema.json') | Should -BeTrue
@@ -615,13 +627,13 @@ Describe 'C19 to C21: intake, the assessment method and its report' {
     $all = @(Get-DocContract -Text (Get-Content (Join-Path $script:root 'docs/contracts.md') -Raw))
     $want = @{
       C19 = @('intake.schema.json')
-      C20 = @('assess-index.schema.json', 'assess-method.schema.json', 'assess-map.schema.json')
+      C20 = @('assess-index.schema.json', 'assess-method.schema.json', 'assess-map.schema.json', 'pin-status.schema.json')
       C21 = @('assessment.schema.json')
       C22 = @('check-catalog.schema.json')
       C23 = @('assessment-review.schema.json')
       C24 = @('remediation-plan.schema.json')
       C25 = @('benchmark-result.schema.json')
-      C26 = @('cloud-environments.schema.json')
+      C26 = @('cloud-environments.schema.json', 'c26-bindings.schema.json')
       C27 = @('measured-usage.schema.json')
       C28 = @('source-inventory.schema.json')
       C29 = @('wave-plan.schema.json')
