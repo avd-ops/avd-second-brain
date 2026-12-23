@@ -12,6 +12,10 @@ Zero-dependency Python 3.10+ standard library runtime implementing foundation co
 - `avd_estate_rag/indexer.py`: single-read snapshot builder (`staging` -> `sealed` -> `published`), git-blob provenance tagger, preaggregated views (`v_host_pools`, `v_findings_summary`, `v_benchmarks_latest`, `v_fitness_outcomes`, `v_raid_open`), and budgeted deterministic `refresh`.
 - `avd_estate_rag/query.py`: 5 typed operations (`search_knowledge`, `query_estate`, `explain_entity`, `diff_snapshots`, `check_index`) with server-tokenized FTS5 literals, strict filter AST compilation, bounded linear fallback (`--allow-linear-fallback`), `16 KB` request / `64 KB` response caps, and `5,000 ms` deadlines.
 - `avd_estate_rag/mcp_server.py`: locked `redacted`-only stdio MCP JSON-RPC 2.0 server exposing zero escalation arguments.
+- `avd_estate_rag/tier1_supply_chain.py`: Phase 4 supply-chain pin manifest verifier (`tier1/tier1-pins.json`), SHA-256 offline artifact verifier, and forced-offline subprocess env guards.
+- `avd_estate_rag/tier1_vec.py`: optional `vec.sqlite` sidecar (dedicated connection, never enabling extensions on `estate.sqlite`), generalized `(doc_kind, doc_id, chunk_id, content_sha256, embedding_config_sha256)` key, orphan pruning, and killable bounded subprocess embedder.
+- `avd_estate_rag/tier1_qmd.py`: sentinel-verified, symlink-free, `rerank=False` default `qmd` bridge with universal sanitization on every hit.
+- `avd_estate_rag/tier1_hybrid.py`: deterministic weighted Reciprocal Rank Fusion (`rrf_fuse`) combining lexical and semantic hit lists.
 - `avd_estate_rag/_c36_validators.py`: byte-identical vendored copy of `avd-assess`'s generated stdlib validator module.
 
 ## CLI and MCP Usage

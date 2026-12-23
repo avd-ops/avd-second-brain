@@ -43,6 +43,8 @@ def main(argv: list[str] | None = None) -> int:
     p_search.add_argument("--snapshot-id")
     p_search.add_argument("--include-proposed", action="store_true")
     p_search.add_argument("--allow-linear-fallback", action="store_true")
+    p_search.add_argument("--tier1-mode", choices=("none", "tier-1-onnx-vec", "tier-1-qmd"), default="none")
+    p_search.add_argument("--tier1-pins", help="Path to tier1-pins.json for tier-1-onnx-vec")
 
     p_query = sub.add_parser("query", help="Run query_estate")
     p_query.add_argument("view")
@@ -75,6 +77,11 @@ def main(argv: list[str] | None = None) -> int:
     p_prune.add_argument("--keep-snapshots", type=int, default=5)
     p_prune.add_argument("--max-storage-mb", type=int, default=1024)
 
+    p_vec = sub.add_parser("build-vec", help="Build optional Tier 1 vec.sqlite sidecar")
+    p_vec.add_argument("--snapshot-id", required=True)
+    p_vec.add_argument("--tier1-pins", default=str(Path(__file__).resolve().parents[1] / "tier1" / "tier1-pins.json"))
+    p_vec.add_argument("--use-subprocess", action="store_true")
+
     sub.add_parser("serve-mcp", help="Run locked redacted-only stdio MCP server")
 
     args = ap.parse_args(argv)
@@ -91,11 +98,20 @@ def main(argv: list[str] | None = None) -> int:
             return run_stdio_server(root)
 
         if args.cmd == "search":
+            t1_mode = None if args.tier1_mode == "none" else args.tier1_mode
+            t1_cfg = None
+            if t1_mode == "tier-1-onnx-vec":
+                from .tier1_supply_chain import verify_tier1_supply_chain
+
+                pins_path = Path(args.tier1_pins) if args.tier1_pins else (Path(__file__).resolve().parents[1] / "tier1" / "tier1-pins.json")
+                pins = verify_tier1_supply_chain(pins_path)
+                t1_cfg = pins["models"][0]
             res = search_knowledge(
                 root, args.query, args.scopes,
                 limit=args.limit, snapshot_id=args.snapshot_id,
                 privacy_mode=mode, include_proposed=args.include_proposed,
                 allow_linear_fallback=args.allow_linear_fallback,
+                tier1_mode=t1_mode, tier1_config=t1_cfg,
             )
         elif args.cmd == "query":
             filters = parse_json_strict(args.filters) if args.filters else None
@@ -121,6 +137,17 @@ def main(argv: list[str] | None = None) -> int:
             )
         elif args.cmd == "check":
             res = check_index(root, max_age_hours=args.max_age_hours, privacy_mode=mode)
+        elif args.cmd == "build-vec":
+            from .tier1_supply_chain import verify_tier1_supply_chain
+            from .tier1_vec import build_vec_sidecar
+
+            pins = verify_tier1_supply_chain(Path(args.tier1_pins))
+            res = build_vec_sidecar(
+                root, args.snapshot_id, pins["models"][0],
+                privacy_mode=mode, use_subprocess=args.use_subprocess,
+            )
+            _emit_json(res)
+            return 0
         else:
             res = prune_snapshots(root, keep_snapshots=args.keep_snapshots, max_storage_mb=args.max_storage_mb)
             _emit_json(res)

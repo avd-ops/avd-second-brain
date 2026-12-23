@@ -623,11 +623,20 @@ def prune_snapshots(
         if total_bytes > max_bytes:
             raise C36Error("INSUFFICIENT_CAPACITY", "protected snapshots prevent meeting max_storage_mb")
 
+        vec_removed = 0
+        if removed and (mode_root / "vec.sqlite").is_file():
+            sentinel_path = mode_root / ".privacy-mode"
+            vec_mode = sentinel_path.read_text(encoding="utf-8").strip() if sentinel_path.is_file() else "redacted"
+            from .tier1_vec import prune_vec_orphans
+
+            vec_removed = prune_vec_orphans(mode_root, vec_mode)["removed"]
+
     return {
         "removed": removed,
         "deferred": deferred,
         "retainedCount": len(remaining),
         "totalManagedBytes": total_bytes,
+        "vecOrphansPruned": vec_removed,
     }
 
 
