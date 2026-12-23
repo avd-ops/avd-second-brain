@@ -1,5 +1,14 @@
 # avd-second-brain
 
+> [!IMPORTANT]
+> **This repository has been folded into [`avd-ops/avd-ops`](https://github.com/avd-ops/avd-ops) per ADR 0056 and is ready for read-only archival.**
+>
+> - Canonical operational knowledge base (`docs/knowledge/` and `troubleshooting/known-errors.yaml`): [`avd-ops/avd-ops/tree/main/docs/knowledge`](https://github.com/avd-ops/avd-ops/tree/main/docs/knowledge)
+> - Runtime engine (`knowledge/`, `sources/`, `vault/`, `estate_rag/`, `concierge/`, `contracts/`, `scripts/`, `docs/`, `tests/`): [`avd-ops/avd-ops/tree/main/brain`](https://github.com/avd-ops/avd-ops/tree/main/brain)
+> - Reusable docs consistency check: `avd-ops/avd-ops/.github/workflows/reusable-docs-check.yml`
+>
+> Existing commit pins remain valid once archived. Open new issues and PRs in [`avd-ops/avd-ops`](https://github.com/avd-ops/avd-ops).
+
 Part of [avd-ops](https://avd-ops.dev/), the open toolkit for Azure Virtual Desktop.
 
 The estate brain for **Azure Virtual Desktop**: it understands why each AVD environment is built and performs the way it does, and keeps its living RAID log. It records each environment's use cases and the decisions made building, configuring, expanding, contracting and fixing it, from its birth (decision 0020, [PR #45](https://github.com/avd-ops/avd-second-brain/pull/45)). It also tracks the risks, assumptions, issues, dependencies and actions that are open on it. It sits on top of the foundation (avd-assess, avd-current-state, avd-landing-zone), which works without it, and [avd-swarm](https://github.com/avd-ops/avd-swarm) acts on what it proposes. Scope: [decision 0024](docs/knowledge/decisions/0024-the-brain-is-the-estate-brain.md).
