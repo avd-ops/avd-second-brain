@@ -1,7 +1,7 @@
 {
-    "description": "Foundation contracts (C11, C15, C17, C19, C20 with the assess map, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C35) vendored from avd-assess, their authority since decision 0021. Each must be byte-identical to the file at assessCommit; tests/Connectors.Tests.ps1 checks the hashes. To update: copy the files from avd-assess at a new commit, then update assessCommit and the hashes in the same PR. The other files in contracts/ are this repo's own.",
+    "description": "Foundation contracts (C11, C15, C17, C19, C20 with the assess map, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C35, C36) vendored from avd-assess, their authority since decision 0021. Each must be byte-identical to the file at assessCommit; tests/Connectors.Tests.ps1 checks the hashes. To update: copy the files from avd-assess at a new commit, then update assessCommit and the hashes in the same PR. The other files in contracts/ are this repo's own.",
     "source": "https://github.com/avd-ops/avd-assess",
-    "assessCommit": "c041ed8ff79412add3193fe94e7d4921878f146b",
+    "assessCommit": "2d6d16cffeb16b0cd2a9a446fd11ad714ba4159a",
     "files": {
         "cloud-environments.json": "7f7976e5a07fc652ff0ea61f4aad3dec2afea077bde5d635bd1708748606483d",
         "examples/assess/assessment.example.json": "5b1e51c559ca4634154e0eb22314d2f8151a1e2d3fa4eae13e7a640ec47cd8b4",
@@ -18,7 +18,7 @@
         "examples/run-record/run.example.json": "8cf91d7332883a6733bcedcbab72b347e51bd0917402f86fe68bc7244244bebe",
         "fact-register.json": "67b2c37310b68799cafbc308ee3c52891577cf6fb6a2ea9b26d59467dc75cceb",
         "run-use-cases.json": "e9d981d5584df77d3d806dcb248b0a1159c250af8a349a081288ad0e29ac6714",
-        "schemas/assess-index.schema.json": "87e2a3878f6e762d0752dbd37add89627c7bef170d6883ea19c4e71a59e7e879",
+        "schemas/assess-index.schema.json": "1b8024fc159221f6532a8d267393cb3d32981966ce9c5ad95154f15563520241",
         "schemas/assess-map.schema.json": "013ae66e3eb255cf33f08df4b7ea86d8a80debd2930ef3eb6d96ef3f2451ce72",
         "schemas/assess-method.schema.json": "24632b2cab478a2c686392e2310c027bb13d3375a6cb5edad1caaa47cc3e7b53",
         "schemas/assessment-review.schema.json": "9a73626621afecff3fe95ac9f84158c4d912cbf744ea51e181e04c5cfac949de",
@@ -44,7 +44,17 @@
         "schemas/networking-outputs.schema.json": "97b70763d7a1f218578454a446099da729d82f69b488669c45ff63c0a68e7c94",
         "examples/assess/networking-outputs.example.json": "28e357e43d27f6294847917bb191fca5c87e40562453e35a9fd5025293842088",
         "schemas/fitness-outcome.schema.json": "6055f3db3aa916e93a865009c36f061d4ca9fb91f1b5f81324124bd035423514",
-        "examples/assess/fitness-outcome.example.json": "34ba3ce7a5ef19f2cd5e194c2b4b57d2c8424d8fac32c4260aadf54b2893e5bd"
+        "examples/assess/fitness-outcome.example.json": "34ba3ce7a5ef19f2cd5e194c2b4b57d2c8424d8fac32c4260aadf54b2893e5bd",
+        "schemas/estate-index.schema.json": "2992aa6ea5885c25ddceeec8ec66cc9e2b5a6122a74d77f9397edcaba2f2cebe",
+        "schemas/estate-index-response.schema.json": "8d9c1e7d99a58c11b1a7e79074e0ad73848120ee81b27fd99af2418509fcec02",
+        "schemas/estate-card.schema.json": "3283189df9bd6f6fe390ffc225ae8ca84895fae6264a19fec46b1ec0386318aa",
+        "schemas/estate-views.schema.json": "fa0856ad1b91a91c6ccfa7d4818ac5eb33d14f8cac1ad6aaa7265a60c8778a2d",
+        "estate-views.json": "8659eeaa6e9bd0cbb3cecc56f04b202921881c3771bf93c854b20860047eb230",
+        "examples/estate-rag/estate-index.example.json": "160e5071fcba8badc15517c515028be10d64c36d3edae3be65310948665cfe02",
+        "examples/estate-rag/estate-index-response.example.json": "85393816590dbea23daee63adf405d35f9816d479ec88f6a7fbbb06b7afc2362",
+        "examples/estate-rag/estate-card.example.json": "50817764a02cbaad45b2613d2234567467edb72a76bc4b4ac973898926ee7b3b",
+        "examples/estate-rag/estate-card-host-pool.fixture.md": "f0c465c7172f483985a7bab85b67aa2a958a3275eab3ee0114b44eb4ded30474",
+        "examples/estate-rag/estate-card-snapshot-diff.fixture.md": "8a7a2c9859b306e190866b6d11c44c2ec23f11c98d9ca410df914bef5f6c79e9"
     },
-    "commit": "c041ed8ff79412add3193fe94e7d4921878f146b"
+    "commit": "2d6d16cffeb16b0cd2a9a446fd11ad714ba4159a"
 }
