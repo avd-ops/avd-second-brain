@@ -790,3 +790,19 @@ Describe 'C35 fitness-outcome contract and vault RSI memory' {
     ($h | ConvertTo-Json -Depth 6) | Should -Not -Match 'Contoso'
   }
 }
+
+Describe 'C36 estate RAG foundation contracts' {
+  It 'validates the vendored C36 examples and estate-views.json against their schemas' {
+    $pairs = @(
+      @('examples/estate-rag/estate-index.example.json', 'schemas/estate-index.schema.json'),
+      @('examples/estate-rag/estate-index-response.example.json', 'schemas/estate-index-response.schema.json'),
+      @('examples/estate-rag/estate-card.example.json', 'schemas/estate-card.schema.json'),
+      @('estate-views.json', 'schemas/estate-views.schema.json')
+    )
+    foreach ($pair in $pairs) {
+      $docPath = Join-Path $script:root ('contracts/' + $pair[0])
+      $schemaPath = Join-Path $script:root ('contracts/' + $pair[1])
+      Test-Json -Path $docPath -SchemaFile $schemaPath | Should -BeTrue -Because "$($pair[0]) matches $($pair[1])"
+    }
+  }
+}
