@@ -953,3 +953,43 @@ errors:
   applies_to: Azure MCA cross-tenant subscription provisioning
   status: verified
   added: '2026-11-25'
+- id: m365-copilot-edp-ca-signin-block
+  symptom: Staff inside AVD cannot access Microsoft 365 Copilot Chat with Enterprise Data Protection (EDP) or hit repeated Entra Conditional Access sign-in prompts
+  cause: Conditional Access policies targeting Microsoft 365 Copilot require MFA or device compliance before session hosts are Entra-joined/Intune-compliant, or Edge is not signed in with a work profile matching `RestrictSigninToPattern`
+  fix: Verify the session host is Entra-joined and Intune-compliant, scope pilot Conditional Access rules to the pilot AVD group/filter, confirm Edge `BrowserSignin = 2` (Forced) with matching `RestrictSigninToPattern`, and keep user OAuth app consent disabled for unapproved third-party AI apps
+  source: https://learn.microsoft.com/copilot/plan/enterprise-data-protection
+  applies_to: AVD session hosts with Microsoft 365 Copilot Chat
+  status: verified
+  added: '2026-12-22'
+- id: windows-trv2-cross-tenant-or-firewall-block
+  symptom: Work or partner Microsoft 365 sign-ins fail under Windows Tenant Restrictions v2 (TRv2), or all apps lose connectivity to Microsoft endpoints after enabling TRv2 firewall protection
+  cause: The Entra cross-tenant access policy referenced by `trv2_payload` blocks a required partner tenant alongside the consumer MSA tenant, or TRv2 firewall protection was enabled before deploying an App Control for Business policy that tags applications
+  fix: Never enable TRv2 firewall protection without an App Control for Business app-tagging policy deployed first; inspect the Entra cross-tenant access policy referenced by `TenantRestrictions.admx` (`trv2_payload`) to ensure only consumer MSA and disallowed external tenants are blocked while required partners are allowed
+  source: https://learn.microsoft.com/windows/client-management/mdm/policy-csp-tenantrestrictions
+  applies_to: Windows 11 Enterprise multi-session with Tenant Restrictions v2
+  status: verified
+  added: '2026-12-22'
+- id: avd-scp-teams-vdi-black-screen
+  symptom: Authorized Microsoft Teams VDI 2.0 screen sharing or remote window previews render as a black rectangle when AVD Screen Capture Protection is enabled
+  cause: '`fEnableScreenCaptureProtection` blocks OS screenshot and capture APIs on client devices, which can hide content from screen-sharing pipelines that are not updated or incompatible with the configured protection mode'
+  fix: Confirm Teams VDI 2.0 (SlimCore / WebRTC) and the local Windows App client are current and verify authorized screen sharing in a pilot pool before broad rollout; if regressions occur, roll back or adjust the SCP profile from snapshot on next reconnect
+  source: https://learn.microsoft.com/azure/virtual-desktop/screen-capture-protection
+  applies_to: AVD session hosts with Screen Capture Protection and Teams VDI 2.0
+  status: verified
+  added: '2026-12-22'
+- id: avd-wdac-sxs-clipboard-window-resize-break
+  symptom: Clipboard redirection stops working or session windows fail to resize after deploying App Control for Business (WDAC) / AppLocker or updating the AVD SxS network stack
+  cause: WDAC or AppLocker blocks AVD Side-by-Side (SxS) network stack binaries under `C:\Program Files\Microsoft RDInfra` (`rdpinit.exe`, `rdpshell.exe`, `rdpstartup.exe`, `rdpstartuplauncher.exe`, `rdpvchost.exe`, `rdpclipcdv.exe`, `rdpinputcdv.exe`)
+  fix: Run WDAC/AppLocker in `Audit` mode first for 1-2 weeks on a pilot pool and explicitly allowlist `C:\Program Files\Microsoft RDInfra` SxS executables plus Intune, FSLogix, and AVD management scripts before enforcing
+  source: https://learn.microsoft.com/troubleshoot/azure/virtual-desktop/troubleshoot-device-redirections#clipboard-and-window-resizing-issues-after-sxs-network-stack-update
+  applies_to: AVD session hosts with App Control for Business (WDAC) or AppLocker
+  status: verified
+  added: '2026-12-22'
+- id: avd-purview-endpoint-vs-edge-inline-dlp
+  symptom: Purview Endpoint DLP does not block browser copy-paste or uploads to AI sites on AVD multi-session, or Edge inline DLP rules appear overridden when Endpoint DLP is enabled; `claude.ai` is not blocked by unmanaged-app inline DLP
+  cause: On AVD, Endpoint DLP cannot monitor Copy to Clipboard or enforce browser DLP (monitoring redirected USB as `Copy to network share` instead), Endpoint DLP takes precedence over Edge inline DLP when both match, and Microsoft's 19-app unmanaged AI list excludes `claude.ai`
+  fix: Pair Purview inline DLP in Edge for Business (v158+, pilot-scoped to avoid spilling auto-pushed browser-blocking policies onto unlicensed hosts) for browser text/file uploads with Endpoint DLP for local/RDP actions, run an explicit precedence test, and block non-listed AI domains such as `claude.ai` via Edge `URLBlocklist` and MDE/DNS/firewall hostname controls
+  source: https://learn.microsoft.com/purview/dlp-browser-dlp-learn
+  applies_to: AVD multi-session hosts with Microsoft Purview Endpoint DLP and Edge for Business
+  status: verified
+  added: '2026-12-22'
